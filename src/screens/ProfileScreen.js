@@ -83,4 +83,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default ProfileScreen = connect(mapStateToProps, { signOut })(Profile);
+export default connect(mapStateToProps, { signOut })(Profile);

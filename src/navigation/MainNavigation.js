@@ -1,26 +1,24 @@
 import React from 'react';
-import { createBottomTabNavigator } from 'react-navigation';
-import SessionScreen from '../screens/NoteScreen';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { FontAwesome } from '@expo/vector-icons';
+import NoteScreen from '../screens/NoteScreen';
 import ProfileScreen from '../screens/ProfileScreen';
-import {THEME_COLOR} from "../lib/Constants";
+import { THEME_COLOR } from '../lib/Constants';
 
-export default createBottomTabNavigator(
-    {
-      Session: {
-        screen: SessionScreen,
-      },
-      Profile: {
-        screen: ProfileScreen,
-      },
-    },
-    {
-      tabBarPosition: 'bottom',
-      animationEnabled: false,
-      swipeEnabled: false,
-      tabBarOptions: {
-        showLabel: false,
-        activeTintColor: THEME_COLOR,
-        inactiveTintColor: 'lightgray'
-      }
-    }
-);
+const Tab = createBottomTabNavigator();
+export default function MainNavigation() {
+  return (
+    <Tab.Navigator screenOptions={({ route }) => ({
+      headerShown: false,
+      tabBarShowLabel: false,
+      tabBarActiveTintColor: THEME_COLOR,
+      tabBarInactiveTintColor: 'lightgray',
+      tabBarIcon: ({ color, size }) => (
+        <FontAwesome name={route.name === 'Session' ? 'calendar' : 'user'} size={size} color={color} />
+      )
+    })}>
+      <Tab.Screen name="Session" component={NoteScreen} />
+      <Tab.Screen name="Profile" component={ProfileScreen} />
+    </Tab.Navigator>
+  );
+}

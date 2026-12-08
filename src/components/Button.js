@@ -14,7 +14,6 @@ export const Button = ({onPress, title, loading, style, disabled, textStyle, but
   return (
     <View style={[styles.containerStyle, style]}>
       <TouchableOpacity
-          {...this.props}
           onPress={onPress}
           style={disabled ? [styles.disabledStyle] : [styles.buttonStyle, buttonStyle]}
           activeOpacity={1}

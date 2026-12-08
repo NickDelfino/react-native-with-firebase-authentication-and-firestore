@@ -28,16 +28,17 @@ export default (state = INITIAL_STATE, action) => {
     case LOGIN_USER:
       return { ...state, loading: true, error: '' };
     case LOGIN_USER_SUCCESS:
-    case SIGNED_OUT_SUCCESS:
       return { ...state, ...INITIAL_STATE };
+    case SIGNED_OUT_SUCCESS:
+      return { ...INITIAL_STATE, hasCheckedAuthState: true };
     case LOGIN_USER_FAIL:
       return { ...state, error: action.payload.error, password: '', loading: false };
     case LOGGED:
       return { ...state, isLoggedIn: false, hasCheckedAuthState: false};
     case LOGGED_IN:
-      return { ...state, isLoggedIn: true, hasCheckedAuthState: true};
+      return { ...state, isLoggedIn: true, hasCheckedAuthState: true, loading: false, password: ''};
     case LOGGED_OUT:
-      return { ...state, isLoggedIn: false, hasCheckedAuthState: true };
+      return { ...state, isLoggedIn: false, hasCheckedAuthState: true, loading: false };
     default:
       return state;
   }
