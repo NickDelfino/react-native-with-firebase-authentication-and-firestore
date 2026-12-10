@@ -16,9 +16,9 @@ export default (state = INITIAL_STATE, action) => {
     case SESSION_INFO_UPDATE:
       return {...state, note: action.payload.note};
     case SUBMIT_INFO:
-      return {...state, loading: action.payload.loading, error: '', note: action.payload.note};
-    case SUBMIT_INFO_SUCCESS:
       return {...state, loading: action.payload.loading, error: ''};
+    case SUBMIT_INFO_SUCCESS:
+      return {...state, loading: action.payload.loading, error: '', note: action.payload.note};
     case SUBMIT_INFO_FAIL:
       return {...state, loading: action.payload.loading, error: action.payload.error};
     default:

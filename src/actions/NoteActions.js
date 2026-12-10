@@ -1,4 +1,4 @@
-import firebase from 'firebase';
+import firebase from 'firebase/compat/app';
 import {
   SESSION_INFO_UPDATE,
   SUBMIT_INFO,
@@ -27,8 +27,6 @@ export const saveNote = (note) => {
     });
 
     const firestore = firebase.firestore();
-    const settings = { timestampsInSnapshots: true };
-    firestore.settings(settings);
 
     const data = {
       note: note,
@@ -36,7 +34,7 @@ export const saveNote = (note) => {
     };
 
     const userRef = firestore.collection('users').doc(uid);
-    userRef.collection('notes').doc().set(data)
+    return userRef.collection('notes').doc().set(data)
     .then((docRef) => {
       dispatch({
         type: SUBMIT_INFO_SUCCESS,

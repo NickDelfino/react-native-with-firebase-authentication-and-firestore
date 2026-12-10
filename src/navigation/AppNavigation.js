@@ -1,42 +1,32 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { createRootNavigator } from './RootNavigation';
-import { checkUserAuth } from "../actions";
+import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import MainNavigation from './MainNavigation';
+import SignInScreen from '../screens/SignInScreen';
+import { checkUserAuth } from '../actions';
 
 class AppNav extends React.Component {
-  constructor(props) {
-    super(props);
-    //Firebase uses a timer for some of the requests.
-    //This stops the warning from popping up
-    console.ignoredYellowBox = [
-      'Setting a timer'
-    ];
+  componentDidMount() {
+    this.unsubscribe = this.props.checkUserAuth();
   }
-
-  componentWillMount() {
-    this.props.checkUserAuth();
+  componentWillUnmount() {
+    this.unsubscribe?.();
   }
-
   render() {
     const { isLoggedIn, hasCheckedAuthState } = this.props;
-
-    if(!hasCheckedAuthState){
-      return null;
-    }else{
-      const Layout = createRootNavigator(isLoggedIn);
-      return(
-        <Layout />
-      )
-    }
+    if (!hasCheckedAuthState) return null;
+    return (
+      <SafeAreaProvider>
+        <NavigationContainer>
+          {isLoggedIn ? <MainNavigation /> : <SignInScreen />}
+        </NavigationContainer>
+      </SafeAreaProvider>
+    );
   }
 }
 
-const mapStateToProps = (state) => {
-  return {
-    isLoggedIn: state.Auth.isLoggedIn,
-    hasCheckedAuthState: state.Auth.hasCheckedAuthState,
-    token: state.Auth.token
-  };
-};
-
-export const AppNavigation = connect(mapStateToProps, { checkUserAuth })(AppNav);
+export const AppNavigation = connect(state => ({
+  isLoggedIn: state.Auth.isLoggedIn,
+  hasCheckedAuthState: state.Auth.hasCheckedAuthState
+}), { checkUserAuth })(AppNav);

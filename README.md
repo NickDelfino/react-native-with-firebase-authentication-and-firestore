@@ -47,8 +47,6 @@ react-native-with-firebase-authentication-and-firestore/
     navigation/
       AppNavigation.js
       MainNavigation.js
-      RootNavigation.js
-      SignInNavigation.js
     reducers/
       AuthReducer.js
       index.js
@@ -92,8 +90,4 @@ Run npm install to acquire dependencies.
 
 Add in the cloud firestore config object if you haven't already.
 
-Then, simply perform the command `exp start`. If you don't have an expo account, you will be asked to make one to run the program.
-
-The command will run and eventually a QR code will be displayed. For android phones, download the expo application to scan the QR code 
-and run this application on your phone. For iOS, `run exp send -s <your-phone-number-or-email>` in another terminal window to
-send the URL to your device. These instructions are also available in the terminal after running `exp start`. 
+Use Node.js 24 and run `npm ci`, then `npm start` to open the Expo development server. Use a compatible Expo Go client or a development build on a device or emulator. Run `npx expo export --platform all` to check the Android and iOS production bundles. Enable email/password authentication and configure Firestore security rules in your Firebase project before testing sign-in and note storage.

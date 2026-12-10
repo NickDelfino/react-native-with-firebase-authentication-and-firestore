@@ -2,15 +2,21 @@ import React from 'react';
 import { StyleSheet, View, Platform, StatusBar } from 'react-native';
 import { Provider } from 'react-redux';
 import { createStore, applyMiddleware } from 'redux';
-import ReduxThunk from 'redux-thunk';
+import { thunk as ReduxThunk } from 'redux-thunk';
 import reducers from './src/reducers';
-import firebase from 'firebase';
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/auth';
+import 'firebase/compat/firestore';
+import { getApp } from 'firebase/app';
+import { initializeAuth, getReactNativePersistence } from 'firebase/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppNavigation } from './src/navigation/AppNavigation';
 import {THEME_COLOR} from "./src/lib/Constants";
 
 export default class App extends React.Component {
 
-  componentWillMount() {
+  constructor(props) {
+    super(props);
     // Initialize Firebase
     const config = {
       apiKey: "<INSERT YOUR INFO HERE>",
@@ -20,11 +26,15 @@ export default class App extends React.Component {
       storageBucket: "<INSERT YOUR INFO HERE>",
       messagingSenderId: "<INSERT YOUR INFO HERE>"
     };
-    firebase.initializeApp(config);
+    if (!firebase.apps.length) {
+      firebase.initializeApp(config);
+      initializeAuth(getApp(), { persistence: getReactNativePersistence(AsyncStorage) });
+    }
+    this.store = createStore(reducers, {}, applyMiddleware(ReduxThunk));
   }
 
   render() {
-    const store = createStore(reducers, {}, applyMiddleware(ReduxThunk));
+    const store = this.store;
     return (
         <Provider store={store}>
           <View style={styles.container}>

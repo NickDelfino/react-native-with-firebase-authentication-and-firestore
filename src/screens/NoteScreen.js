@@ -104,7 +104,7 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default SessionScreen = connect(mapStateToProps, {
+export default connect(mapStateToProps, {
   noteUpdate: updateNote,
   saveNote: saveNote
 })(Session);

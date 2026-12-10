@@ -1,4 +1,4 @@
-import firebase from 'firebase';
+import firebase from 'firebase/compat/app';
 import {
   SIGNED_OUT,
   SIGNED_OUT_SUCCESS,
@@ -8,7 +8,7 @@ import {
 export const signOut = (navigation) => {
   return (dispatch) => {
     dispatch({type: SIGNED_OUT});
-    firebase.auth().signOut()
+    return firebase.auth().signOut()
         .then(() => {
           dispatch({
             type: SIGNED_OUT_SUCCESS

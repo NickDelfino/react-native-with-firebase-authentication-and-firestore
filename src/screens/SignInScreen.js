@@ -118,4 +118,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default SignInScreen = connect(mapStateToProps, { authUser, emailChanged, passwordChanged })(SignIn);
+export default connect(mapStateToProps, { authUser, emailChanged, passwordChanged })(SignIn);
