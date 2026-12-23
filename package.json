@@ -33,6 +33,9 @@
     "postcss": "^8.5.23",
     "@expo/fingerprint": {
       "minimatch": "^11.0.12"
+    },
+    "simple-plist": {
+      "plist": "5.0.1"
     }
   }
 }
